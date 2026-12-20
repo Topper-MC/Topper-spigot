@@ -6,6 +6,7 @@ import me.hsgamer.topper.spigot.plugin.Permissions;
 import me.hsgamer.topper.spigot.plugin.TopperPlugin;
 import me.hsgamer.topper.spigot.plugin.config.MainConfig;
 import me.hsgamer.topper.spigot.plugin.config.MessageConfig;
+import me.hsgamer.topper.spigot.plugin.hook.HookSystem;
 import me.hsgamer.topper.spigot.plugin.manager.ReloadManager;
 import me.hsgamer.topper.spigot.plugin.template.SpigotTopTemplate;
 import org.bukkit.command.Command;
@@ -34,6 +35,7 @@ public class ReloadCommand extends Command {
         instance.get(SpigotTopTemplate.class).disable();
         instance.get(MainConfig.class).reloadConfig();
         instance.get(MessageConfig.class).reloadConfig();
+        instance.get(HookSystem.class).reload();
         reloadNotifier.fire(ReloadManager.Stage.RELOAD);
         instance.get(SpigotTopTemplate.class).enable();
         reloadNotifier.fire(ReloadManager.Stage.AFTER_RELOAD);

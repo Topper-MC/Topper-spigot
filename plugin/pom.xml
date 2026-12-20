@@ -61,12 +61,6 @@
                                         <exclude>META-INF/MANIFEST.MF</exclude>
                                     </excludes>
                                 </filter>
-                                <filter>
-                                    <artifact>me.hsgamer:hscore-config-common</artifact>
-                                    <excludes>
-                                        <exclude>me/hsgamer/hscore/config/package-info*</exclude>
-                                    </excludes>
-                                </filter>
                             </filters>
 
                             <transformers>

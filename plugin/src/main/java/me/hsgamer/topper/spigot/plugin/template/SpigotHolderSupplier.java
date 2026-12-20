@@ -9,7 +9,6 @@ import me.hsgamer.topper.template.holdersupplier.HolderSupplierTemplate;
 import me.hsgamer.topper.template.topplayernumber.holder.NumberTopHolder;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -26,17 +25,6 @@ public class SpigotHolderSupplier extends HolderSupplierTemplate implements Load
 
     public SpigotHolderSupplier(TopperPlugin plugin) {
         this.plugin = plugin;
-        addGroup(NumberTopHolder.GROUP, new HolderGroup<NumberTopHolder>() {
-            @Override
-            public List<String> getHolderNames() {
-                return Collections.emptyList();
-            }
-
-            @Override
-            protected Optional<NumberTopHolder> getHolder(String name) {
-                return Optional.empty();
-            }
-        });
     }
 
     @Override
