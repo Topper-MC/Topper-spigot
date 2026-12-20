@@ -15,7 +15,6 @@ import me.hsgamer.topper.spigot.plugin.command.ReloadCommand;
 import me.hsgamer.topper.spigot.plugin.config.MainConfig;
 import me.hsgamer.topper.spigot.plugin.config.MessageConfig;
 import me.hsgamer.topper.spigot.plugin.hook.HookSystem;
-import me.hsgamer.topper.spigot.plugin.listener.JoinListener;
 import me.hsgamer.topper.spigot.plugin.manager.MetricsManager;
 import me.hsgamer.topper.spigot.plugin.manager.PermissionCheckManager;
 import me.hsgamer.topper.spigot.plugin.manager.ReloadManager;
@@ -59,7 +58,6 @@ public class TopperPlugin extends BasePlugin {
                 new Permissions(this),
                 new ReloadCommand(this),
                 new GetTopListCommand(this),
-                new JoinListener(this),
 
                 new MetricsManager(this)
         );

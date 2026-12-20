@@ -22,6 +22,9 @@ import me.hsgamer.topper.template.topplayernumber.holder.NumberTopHolder;
 import me.hsgamer.topper.value.core.ValueProvider;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
@@ -30,7 +33,7 @@ import java.util.UUID;
 import java.util.function.Function;
 import java.util.logging.Level;
 
-public class SpigotTopTemplate extends TopPlayerNumberTemplate implements Loadable {
+public class SpigotTopTemplate extends TopPlayerNumberTemplate implements Loadable, Listener {
     private final TopperPlugin plugin;
     private final SpigotDataStorageSupplierSettings dataStorageSupplierSettings;
     private final Notifier<SpigotHolderSupplier.NumberEntryEvent> numberEntryNotifier;
@@ -136,6 +139,11 @@ public class SpigotTopTemplate extends TopPlayerNumberTemplate implements Loadab
         holder.getEntryNotifier().addListener(event -> numberEntryNotifier.fire(
                 new SpigotHolderSupplier.NumberEntryEvent(holder.getName(), event.kind, event.entry.getKey(), event.oldValue, event.newValue)
         ));
+    }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        getTopManager().create(event.getPlayer().getUniqueId());
     }
 
     public Notifier<SpigotHolderSupplier.NumberEntryEvent> getNumberEntryNotifier() {
