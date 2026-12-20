@@ -17,7 +17,7 @@ public interface MainConfig {
     @Comment({
             "The settings for the Top Holders",
             "Check the wiki for more information on how to setup Top Holder using Value Provider",
-            "https://topper-mc.github.io/Wiki/topper/provider/"
+            "https://topper-mc.github.io/Wiki/topper/"
     })
     default Map<String, NumberTopHolder.@ConfigConverter(HolderConverter.class) Settings> getHolders() {
         return Collections.emptyMap();
