@@ -52,6 +52,10 @@
                                     <pattern>org.bstats</pattern>
                                     <shadedPattern>me.hsgamer.topper.spigot.plugin.lib.bstats</shadedPattern>
                                 </relocation>
+                                <relocation>
+                                    <pattern>dev.faststats</pattern>
+                                    <shadedPattern>me.hsgamer.topper.spigot.plugin.lib.faststats</shadedPattern>
+                                </relocation>
                             </relocations>
                             <filters>
                                 <filter>
@@ -91,13 +95,6 @@
 
     <dependencyManagement>
         <dependencies>
-            <dependency>
-                <groupId>io.github.projectunified</groupId>
-                <artifactId>faststats-bom</artifactId>
-                <version>0.5.0</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
             <dependency>
                 <groupId>io.github.projectunified</groupId>
                 <artifactId>craftcommand-bom</artifactId>
@@ -185,19 +182,8 @@
         </dependency>
         <dependency>
             <groupId>io.github.projectunified</groupId>
-            <artifactId>faststats-core</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>io.github.projectunified</groupId>
-            <artifactId>faststats-gson</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>io.github.projectunified</groupId>
-            <artifactId>faststats-net</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>io.github.projectunified</groupId>
             <artifactId>faststats-bukkit</artifactId>
+            <version>0.33.0.2</version>
         </dependency>
 
         <dependency>
