@@ -2,8 +2,7 @@ package me.hsgamer.topper.spigot.plugin.hook.luckperms;
 
 import me.hsgamer.hscore.common.CachedValue;
 import me.hsgamer.topper.spigot.plugin.TopperPlugin;
-import me.hsgamer.topper.spigot.plugin.template.SpigotTopTemplate;
-import me.hsgamer.topper.template.topplayernumber.manager.EntryConsumeManager;
+import me.hsgamer.topper.spigot.plugin.template.SpigotHolderSupplier;
 import net.luckperms.api.context.ContextCalculator;
 import net.luckperms.api.context.ContextConsumer;
 import net.luckperms.api.context.ContextSet;
@@ -23,7 +22,7 @@ public class TopContextCalculator implements ContextCalculator<Player> {
         this.cache = new CachedValue<ContextCache>() {
             @Override
             public ContextCache generate() {
-                Map<String, EntryConsumeManager.Provider> providerMap = plugin.get(SpigotTopTemplate.class).getEntryConsumeManager().getProviderMap();
+                Map<String, EntryConsumeManager.Provider> providerMap = plugin.get(SpigotHolderSupplier.class).getEntryConsumeManager().getProviderMap();
                 List<HolderContext> holderContexts = new ArrayList<>();
                 ImmutableContextSet.Builder potentialContextBuilder = ImmutableContextSet.builder();
                 for (Map.Entry<String, EntryConsumeManager.Provider> entry : providerMap.entrySet()) {

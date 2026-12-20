@@ -1,14 +1,15 @@
 package me.hsgamer.topper.spigot.plugin;
 
-import io.github.projectunified.minelib.plugin.base.BasePlugin;
-import io.github.projectunified.minelib.plugin.command.CommandComponent;
-import me.hsgamer.hscore.bukkit.config.BukkitConfig;
+import io.github.projectunified.craftcommand.bukkit.BukkitCommandManager;
+import io.github.projectunified.craftconfig.bukkit.BukkitConfig;
+import io.github.projectunified.craftconfig.proxy.ConfigGenerator;
+import io.github.projectunified.craftdatabase.Setting;
+import io.github.projectunified.craftdatabase.client.sql.SqlClient;
+import io.github.projectunified.craftdatabase.client.sql.java.JavaSqlClient;
+import io.github.projectunified.minelib.spigot.plugin.base.BasePlugin;
+import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
 import me.hsgamer.hscore.bukkit.utils.MessageUtils;
 import me.hsgamer.hscore.checker.spigotmc.SpigotVersionChecker;
-import me.hsgamer.hscore.config.proxy.ConfigGenerator;
-import me.hsgamer.hscore.database.Setting;
-import me.hsgamer.hscore.database.client.sql.SqlClient;
-import me.hsgamer.hscore.database.client.sql.java.JavaSqlClient;
 import me.hsgamer.topper.spigot.plugin.command.GetTopListCommand;
 import me.hsgamer.topper.spigot.plugin.command.ReloadCommand;
 import me.hsgamer.topper.spigot.plugin.config.MainConfig;
@@ -18,11 +19,15 @@ import me.hsgamer.topper.spigot.plugin.listener.JoinListener;
 import me.hsgamer.topper.spigot.plugin.manager.MetricsManager;
 import me.hsgamer.topper.spigot.plugin.manager.PermissionCheckManager;
 import me.hsgamer.topper.spigot.plugin.manager.ValueProviderManager;
+import me.hsgamer.topper.spigot.plugin.template.SpigotHolderSupplier;
+import me.hsgamer.topper.spigot.plugin.template.SpigotNameProvider;
+import me.hsgamer.topper.spigot.plugin.template.SpigotQueryForwardManager;
 import me.hsgamer.topper.spigot.plugin.template.SpigotTopTemplate;
 import me.hsgamer.topper.spigot.template.storagesupplier.SpigotStorageSupplierTemplate;
-import org.bukkit.Bukkit;
+import org.bukkit.command.Command;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.logging.Level;
 
@@ -45,12 +50,13 @@ public class TopperPlugin extends BasePlugin {
                     }
                 },
                 new SpigotTopTemplate(this),
+                new SpigotNameProvider(),
+                new SpigotQueryForwardManager(this),
+                new SpigotHolderSupplier(this),
 
                 new Permissions(this),
-                new CommandComponent(this,
-                        new ReloadCommand(this),
-                        new GetTopListCommand(this)
-                ),
+                new ReloadCommand(this),
+                new GetTopListCommand(this),
                 new JoinListener(this),
 
                 new MetricsManager(this)
@@ -58,9 +64,28 @@ public class TopperPlugin extends BasePlugin {
     }
 
     @Override
+    protected List<Loadable> getHandlers() {
+        return Collections.singletonList(
+                new Loadable() {
+                    private final BukkitCommandManager bukkitCommandManager = new BukkitCommandManager(TopperPlugin.this);
+
+                    @Override
+                    public void enable() {
+                        getAll(Command.class).forEach(bukkitCommandManager::register);
+                        bukkitCommandManager.syncCommand();
+                    }
+
+                    @Override
+                    public void disable() {
+                        bukkitCommandManager.unregisterAll();
+                    }
+                }
+        );
+    }
+
+    @Override
     public void load() {
         MessageUtils.setPrefix(get(MessageConfig.class)::getPrefix);
-        get(SpigotTopTemplate.class).getNameProviderManager().setDefaultNameProvider(uuid -> Bukkit.getOfflinePlayer(uuid).getName());
     }
 
     @Override

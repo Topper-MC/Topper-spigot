@@ -1,10 +1,10 @@
 package me.hsgamer.topper.spigot.plugin.hook.placeholderapi;
 
-import io.github.projectunified.minelib.plugin.base.Loadable;
+import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
 import me.hsgamer.topper.query.forward.QueryForwardContext;
 import me.hsgamer.topper.spigot.plugin.TopperPlugin;
 import me.hsgamer.topper.spigot.plugin.manager.ValueProviderManager;
-import me.hsgamer.topper.spigot.plugin.template.SpigotTopTemplate;
+import me.hsgamer.topper.spigot.plugin.template.SpigotQueryForwardManager;
 import me.hsgamer.topper.spigot.plugin.util.ParseUtil;
 import me.hsgamer.topper.spigot.query.forward.placeholderapi.PlaceholderQueryForwarder;
 import me.hsgamer.topper.spigot.value.placeholderapi.PlaceholderValueProvider;
@@ -37,7 +37,7 @@ public class PlaceholderAPIHook implements Loadable {
                     .thenApply(ParseUtil::parsePlaceholderNumber)
                     .beforeApply(Bukkit::getOfflinePlayer);
         }, "placeholderapi", "placeholder", "papi");
-        plugin.get(SpigotTopTemplate.class).getQueryForwardManager().addForwarder(queryForwarder);
+        plugin.get(SpigotQueryForwardManager.class).addForwarder(queryForwarder);
     }
 
     @Override

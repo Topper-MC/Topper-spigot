@@ -1,7 +1,7 @@
 package me.hsgamer.topper.spigot.plugin;
 
-import io.github.projectunified.minelib.plugin.base.BasePlugin;
-import io.github.projectunified.minelib.plugin.permission.PermissionComponent;
+import io.github.projectunified.minelib.spigot.plugin.base.BasePlugin;
+import io.github.projectunified.minelib.spigot.plugin.permission.PermissionComponent;
 import org.bukkit.permissions.Permission;
 import org.bukkit.permissions.PermissionDefault;
 

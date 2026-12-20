@@ -1,22 +1,23 @@
 package me.hsgamer.topper.spigot.plugin.config;
 
-import me.hsgamer.hscore.config.Config;
-import me.hsgamer.hscore.config.annotation.Comment;
-import me.hsgamer.hscore.config.annotation.ConfigPath;
-import me.hsgamer.topper.spigot.plugin.config.converter.HolderMapConverter;
+import io.github.projectunified.craftconfig.annotation.Comment;
+import io.github.projectunified.craftconfig.annotation.ConfigConverter;
+import io.github.projectunified.craftconfig.annotation.ConfigPath;
+import io.github.projectunified.craftconfig.common.Config;
+import me.hsgamer.topper.spigot.plugin.config.converter.HolderConverter;
 import me.hsgamer.topper.template.topplayernumber.holder.NumberTopHolder;
 
 import java.util.Collections;
 import java.util.Map;
 
 public interface MainConfig {
-    @ConfigPath(value = "holders", converter = HolderMapConverter.class, priority = 1)
+    @ConfigPath(value = "holders", priority = 1)
     @Comment({
             "The settings for the Top Holders",
             "Check the wiki for more information on how to setup Top Holder using Value Provider",
             "https://topper-mc.github.io/Wiki/topper/provider/"
     })
-    default Map<String, NumberTopHolder.Settings> getHolders() {
+    default Map<String, NumberTopHolder.@ConfigConverter(HolderConverter.class) Settings> getHolders() {
         return Collections.emptyMap();
     }
 
