@@ -1,6 +1,6 @@
 package me.hsgamer.topper.spigot.plugin.template;
 
-import me.hsgamer.hscore.bukkit.config.BukkitConfig;
+import io.github.projectunified.craftconfig.bukkit.BukkitConfig;
 import me.hsgamer.topper.spigot.plugin.TopperPlugin;
 import me.hsgamer.topper.spigot.plugin.config.MainConfig;
 import me.hsgamer.topper.storage.sql.config.SqlDatabaseConfig;

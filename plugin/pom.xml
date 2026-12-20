@@ -3,7 +3,7 @@
     <parent>
         <groupId>me.hsgamer</groupId>
         <artifactId>topper-spigot</artifactId>
-        <version>4.6.0</version>
+        <version>4.8.0-SNAPSHOT</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -45,12 +45,16 @@
                                     <shadedPattern>me.hsgamer.topper.spigot.plugin.lib.core</shadedPattern>
                                 </relocation>
                                 <relocation>
-                                    <pattern>io.github.projectunified.minelib</pattern>
-                                    <shadedPattern>me.hsgamer.topper.spigot.plugin.lib.minelib</shadedPattern>
+                                    <pattern>io.github.projectunified</pattern>
+                                    <shadedPattern>me.hsgamer.topper.spigot.plugin.lib.projectunified</shadedPattern>
                                 </relocation>
                                 <relocation>
                                     <pattern>org.bstats</pattern>
                                     <shadedPattern>me.hsgamer.topper.spigot.plugin.lib.bstats</shadedPattern>
+                                </relocation>
+                                <relocation>
+                                    <pattern>dev.faststats</pattern>
+                                    <shadedPattern>me.hsgamer.topper.spigot.plugin.lib.faststats</shadedPattern>
                                 </relocation>
                             </relocations>
                             <filters>
@@ -59,12 +63,6 @@
                                     <excludes>
                                         <exclude>META-INF/maven/**</exclude>
                                         <exclude>META-INF/MANIFEST.MF</exclude>
-                                    </excludes>
-                                </filter>
-                                <filter>
-                                    <artifact>me.hsgamer:hscore-config-common</artifact>
-                                    <excludes>
-                                        <exclude>me/hsgamer/hscore/config/package-info*</exclude>
                                     </excludes>
                                 </filter>
                             </filters>
@@ -84,12 +82,35 @@
         </plugins>
     </build>
 
+    <properties>
+        <craftdatabase.version>0.2.0</craftdatabase.version>
+    </properties>
+
     <repositories>
         <repository>
             <id>alessiodp-repo</id>
             <url>https://repo.alessiodp.com/releases/</url>
         </repository>
     </repositories>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>io.github.projectunified</groupId>
+                <artifactId>craftcommand-bom</artifactId>
+                <version>0.14.0</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.github.projectunified</groupId>
+                <artifactId>minelib-bom</artifactId>
+                <version>2.0.1</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <dependencies>
         <dependency>
@@ -104,8 +125,13 @@
         </dependency>
         <dependency>
             <groupId>me.hsgamer</groupId>
-            <artifactId>topper-spigot-agent-runnable</artifactId>
-            <version>${project.version}</version>
+            <artifactId>topper-template-holder-supplier</artifactId>
+            <version>${topper.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>me.hsgamer</groupId>
+            <artifactId>topper-template-name-provider</artifactId>
+            <version>${topper.version}</version>
         </dependency>
         <dependency>
             <groupId>me.hsgamer</groupId>
@@ -154,16 +180,25 @@
             <version>3.2.1</version>
             <scope>compile</scope>
         </dependency>
+        <dependency>
+            <groupId>io.github.projectunified</groupId>
+            <artifactId>faststats-bukkit</artifactId>
+            <version>0.33.0.2</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.google.code.gson</groupId>
+                    <artifactId>gson</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
 
         <dependency>
             <groupId>me.hsgamer</groupId>
             <artifactId>hscore-bukkit-utils</artifactId>
-            <version>${core.version}</version>
         </dependency>
         <dependency>
             <groupId>me.hsgamer</groupId>
             <artifactId>hscore-checker-spigotmc</artifactId>
-            <version>${core.version}</version>
             <exclusions>
                 <exclusion>
                     <groupId>com.google.code.gson</groupId>
@@ -174,53 +209,43 @@
         <dependency>
             <groupId>me.hsgamer</groupId>
             <artifactId>hscore-common</artifactId>
-            <version>${core.version}</version>
         </dependency>
         <dependency>
             <groupId>me.hsgamer</groupId>
             <artifactId>hscore-builder</artifactId>
-            <version>${core.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>me.hsgamer</groupId>
-            <artifactId>hscore-config-proxy</artifactId>
-            <version>${core.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>me.hsgamer</groupId>
-            <artifactId>hscore-bukkit-config</artifactId>
-            <version>${core.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>me.hsgamer</groupId>
-            <artifactId>hscore-database-client-java</artifactId>
-            <version>${core.version}</version>
         </dependency>
 
         <dependency>
             <groupId>io.github.projectunified</groupId>
-            <artifactId>minelib-scheduler-global</artifactId>
-            <version>${minelib.version}</version>
+            <artifactId>craftconfig-proxy</artifactId>
         </dependency>
         <dependency>
             <groupId>io.github.projectunified</groupId>
-            <artifactId>minelib-scheduler-async</artifactId>
-            <version>${minelib.version}</version>
+            <artifactId>craftconfig-bukkit</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>io.github.projectunified</groupId>
+            <artifactId>craftdatabase-client-java</artifactId>
+            <version>${craftdatabase.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>io.github.projectunified</groupId>
+            <artifactId>minelib-spigot-scheduler-global</artifactId>
         </dependency>
         <dependency>
             <groupId>io.github.projectunified</groupId>
-            <artifactId>minelib-plugin-permission</artifactId>
-            <version>${minelib.version}</version>
+            <artifactId>minelib-spigot-scheduler-async</artifactId>
         </dependency>
         <dependency>
             <groupId>io.github.projectunified</groupId>
-            <artifactId>minelib-plugin-command</artifactId>
-            <version>${minelib.version}</version>
+            <artifactId>minelib-spigot-plugin-permission</artifactId>
         </dependency>
+
         <dependency>
             <groupId>io.github.projectunified</groupId>
-            <artifactId>minelib-plugin-listener</artifactId>
-            <version>${minelib.version}</version>
+            <artifactId>craftcommand-bukkit-runtime</artifactId>
         </dependency>
 
         <dependency>

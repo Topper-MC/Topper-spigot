@@ -1,8 +1,8 @@
 package me.hsgamer.topper.spigot.plugin.hook.paper;
 
-import io.github.projectunified.minelib.plugin.base.Loadable;
+import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
 import me.hsgamer.topper.spigot.plugin.TopperPlugin;
-import me.hsgamer.topper.spigot.plugin.template.SpigotTopTemplate;
+import me.hsgamer.topper.spigot.plugin.template.SpigotNameProvider;
 
 public class PaperHook implements Loadable {
     private final TopperPlugin plugin;
@@ -16,7 +16,7 @@ public class PaperHook implements Loadable {
     public void load() {
         if (PaperNameCache.isAvailable()) {
             plugin.getLogger().info("Using PaperMC's Cache for Name Provider");
-            disableRunnable = plugin.get(SpigotTopTemplate.class).getNameProviderManager().addNameProvider(new PaperNameCache());
+            disableRunnable = plugin.get(SpigotNameProvider.class).addNameProvider(new PaperNameCache());
         }
     }
 

@@ -2,9 +2,9 @@ package me.hsgamer.topper.spigot.plugin.hook.lastloginapi;
 
 import com.alessiodp.lastloginapi.api.interfaces.LastLoginAPI;
 import com.alessiodp.lastloginapi.api.interfaces.LastLoginPlayer;
-import io.github.projectunified.minelib.plugin.base.Loadable;
+import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
 import me.hsgamer.topper.spigot.plugin.TopperPlugin;
-import me.hsgamer.topper.spigot.plugin.template.SpigotTopTemplate;
+import me.hsgamer.topper.spigot.plugin.template.SpigotNameProvider;
 
 import java.util.UUID;
 
@@ -20,7 +20,7 @@ public class LastLoginAPIHook implements Loadable {
 
     @Override
     public void enable() {
-        disableRunnable = plugin.get(SpigotTopTemplate.class).getNameProviderManager().addNameProvider(this::getName);
+        disableRunnable = plugin.get(SpigotNameProvider.class).addNameProvider(this::getName);
     }
 
     @Override

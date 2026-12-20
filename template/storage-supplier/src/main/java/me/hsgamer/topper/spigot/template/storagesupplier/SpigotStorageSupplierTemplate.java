@@ -1,16 +1,15 @@
 package me.hsgamer.topper.spigot.template.storagesupplier;
 
-import me.hsgamer.hscore.bukkit.config.BukkitConfig;
-import me.hsgamer.hscore.config.Config;
-import me.hsgamer.hscore.config.gson.GsonConfig;
-import me.hsgamer.hscore.database.Setting;
-import me.hsgamer.hscore.database.client.sql.SqlClient;
+import io.github.projectunified.craftconfig.bukkit.BukkitConfig;
+import io.github.projectunified.craftconfig.common.Config;
+import io.github.projectunified.craftconfig.gson.GsonConfig;
+import io.github.projectunified.craftdatabase.Setting;
+import io.github.projectunified.craftdatabase.client.sql.SqlClient;
 import me.hsgamer.topper.storage.core.DataStorage;
 import me.hsgamer.topper.storage.flat.configfile.ConfigFileDataStorage;
 import me.hsgamer.topper.storage.flat.core.FlatValueConverter;
 import me.hsgamer.topper.storage.flat.properties.PropertiesDataStorage;
 import me.hsgamer.topper.storage.sql.mysql.MySqlDataStorageSupplier;
-import me.hsgamer.topper.storage.sql.sqlite.NewSqliteDataStorageSupplier;
 import me.hsgamer.topper.storage.sql.sqlite.SqliteDataStorageSupplier;
 import me.hsgamer.topper.template.storagesupplier.StorageSupplierTemplate;
 import me.hsgamer.topper.template.storagesupplier.storage.DataStorageSupplier;
@@ -62,12 +61,9 @@ public abstract class SpigotStorageSupplierTemplate implements StorageSupplierTe
                     }
                 };
             }
-            case "sqlite": {
-                SqliteDataStorageSupplier supplier = new SqliteDataStorageSupplier(settings.baseFolder(), settings.databaseSetting(), this::getSqlClient);
-                return SqlDataStorageSupplier.of(supplier);
-            }
+            case "sqlite":
             case "new-sqlite": {
-                SqliteDataStorageSupplier supplier = new NewSqliteDataStorageSupplier(settings.baseFolder(), settings.databaseSetting(), this::getSqlClient);
+                SqliteDataStorageSupplier supplier = new SqliteDataStorageSupplier(settings.baseFolder(), settings.databaseSetting(), this::getSqlClient);
                 return SqlDataStorageSupplier.of(supplier);
             }
             case "mysql": {

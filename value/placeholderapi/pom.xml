@@ -4,7 +4,7 @@
     <parent>
         <groupId>me.hsgamer</groupId>
         <artifactId>topper-spigot-value</artifactId>
-        <version>4.6.0</version>
+        <version>4.8.0-SNAPSHOT</version>
     </parent>
 
     <artifactId>topper-spigot-value-placeholderapi</artifactId>
@@ -21,7 +21,7 @@
         <dependency>
             <groupId>me.clip</groupId>
             <artifactId>placeholderapi</artifactId>
-            <version>2.12.2</version>
+            <version>2.12.3</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>

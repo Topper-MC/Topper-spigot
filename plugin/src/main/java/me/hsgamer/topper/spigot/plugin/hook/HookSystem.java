@@ -1,6 +1,6 @@
 package me.hsgamer.topper.spigot.plugin.hook;
 
-import io.github.projectunified.minelib.plugin.base.Loadable;
+import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
 import me.hsgamer.topper.spigot.plugin.TopperPlugin;
 import me.hsgamer.topper.spigot.plugin.hook.lastloginapi.LastLoginAPIHook;
 import me.hsgamer.topper.spigot.plugin.hook.luckperms.LuckPermsHook;
@@ -53,5 +53,13 @@ public class HookSystem implements Loadable {
     @Override
     public void disable() {
         hooks.forEach(Loadable::disable);
+    }
+
+    public void reload() {
+        hooks.forEach(loadable -> {
+            if (loadable instanceof HookReloadable) {
+                ((HookReloadable) loadable).reload();
+            }
+        });
     }
 }

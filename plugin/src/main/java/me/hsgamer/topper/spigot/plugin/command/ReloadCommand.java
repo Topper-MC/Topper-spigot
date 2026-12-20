@@ -1,9 +1,13 @@
 package me.hsgamer.topper.spigot.plugin.command;
 
 import me.hsgamer.hscore.bukkit.utils.MessageUtils;
+import me.hsgamer.topper.agent.core.Notifier;
 import me.hsgamer.topper.spigot.plugin.Permissions;
 import me.hsgamer.topper.spigot.plugin.TopperPlugin;
+import me.hsgamer.topper.spigot.plugin.config.MainConfig;
 import me.hsgamer.topper.spigot.plugin.config.MessageConfig;
+import me.hsgamer.topper.spigot.plugin.hook.HookSystem;
+import me.hsgamer.topper.spigot.plugin.manager.ReloadManager;
 import me.hsgamer.topper.spigot.plugin.template.SpigotTopTemplate;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -24,7 +28,18 @@ public class ReloadCommand extends Command {
         if (!testPermission(sender)) {
             return false;
         }
-        instance.get(SpigotTopTemplate.class).reload();
+
+        Notifier<ReloadManager.Stage> reloadNotifier = instance.get(ReloadManager.class).getNotifier();
+
+        reloadNotifier.fire(ReloadManager.Stage.BEFORE_RELOAD);
+        instance.get(SpigotTopTemplate.class).disable();
+        instance.get(MainConfig.class).reloadConfig();
+        instance.get(MessageConfig.class).reloadConfig();
+        instance.get(HookSystem.class).reload();
+        reloadNotifier.fire(ReloadManager.Stage.RELOAD);
+        instance.get(SpigotTopTemplate.class).enable();
+        reloadNotifier.fire(ReloadManager.Stage.AFTER_RELOAD);
+
         MessageUtils.sendMessage(sender, instance.get(MessageConfig.class).getSuccess());
         return true;
     }
