@@ -184,6 +184,12 @@
             <groupId>io.github.projectunified</groupId>
             <artifactId>faststats-bukkit</artifactId>
             <version>0.33.0.2</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.google.code.gson</groupId>
+                    <artifactId>gson</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <dependency>
