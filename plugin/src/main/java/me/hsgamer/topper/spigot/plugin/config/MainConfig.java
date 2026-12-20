@@ -2,6 +2,7 @@ package me.hsgamer.topper.spigot.plugin.config;
 
 import io.github.projectunified.craftconfig.annotation.Comment;
 import io.github.projectunified.craftconfig.annotation.ConfigConverter;
+import io.github.projectunified.craftconfig.annotation.ConfigNode;
 import io.github.projectunified.craftconfig.annotation.ConfigPath;
 import io.github.projectunified.craftconfig.common.Config;
 import me.hsgamer.topper.spigot.plugin.config.converter.HolderConverter;
@@ -10,6 +11,7 @@ import me.hsgamer.topper.template.topplayernumber.holder.NumberTopHolder;
 import java.util.Collections;
 import java.util.Map;
 
+@ConfigNode
 public interface MainConfig {
     @ConfigPath(value = "holders", priority = 1)
     @Comment({
