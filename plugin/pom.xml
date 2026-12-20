@@ -45,16 +45,12 @@
                                     <shadedPattern>me.hsgamer.topper.spigot.plugin.lib.core</shadedPattern>
                                 </relocation>
                                 <relocation>
-                                    <pattern>io.github.projectunified.minelib</pattern>
-                                    <shadedPattern>me.hsgamer.topper.spigot.plugin.lib.minelib</shadedPattern>
+                                    <pattern>io.github.projectunified</pattern>
+                                    <shadedPattern>me.hsgamer.topper.spigot.plugin.lib.projectunified</shadedPattern>
                                 </relocation>
                                 <relocation>
                                     <pattern>org.bstats</pattern>
                                     <shadedPattern>me.hsgamer.topper.spigot.plugin.lib.bstats</shadedPattern>
-                                </relocation>
-                                <relocation>
-                                    <pattern>io.github.projectunified.faststats</pattern>
-                                    <shadedPattern>me.hsgamer.topper.spigot.plugin.lib.faststats</shadedPattern>
                                 </relocation>
                             </relocations>
                             <filters>

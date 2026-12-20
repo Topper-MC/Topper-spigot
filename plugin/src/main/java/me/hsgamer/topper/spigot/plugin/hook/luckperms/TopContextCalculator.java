@@ -3,6 +3,7 @@ package me.hsgamer.topper.spigot.plugin.hook.luckperms;
 import me.hsgamer.hscore.common.CachedValue;
 import me.hsgamer.topper.spigot.plugin.TopperPlugin;
 import me.hsgamer.topper.spigot.plugin.template.SpigotHolderSupplier;
+import me.hsgamer.topper.template.holdersupplier.HolderGroup;
 import net.luckperms.api.context.ContextCalculator;
 import net.luckperms.api.context.ContextConsumer;
 import net.luckperms.api.context.ContextSet;
@@ -13,7 +14,6 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 public class TopContextCalculator implements ContextCalculator<Player> {
     private final CachedValue<ContextCache> cache;
@@ -22,15 +22,15 @@ public class TopContextCalculator implements ContextCalculator<Player> {
         this.cache = new CachedValue<ContextCache>() {
             @Override
             public ContextCache generate() {
-                Map<String, EntryConsumeManager.Provider> providerMap = plugin.get(SpigotHolderSupplier.class).getEntryConsumeManager().getProviderMap();
+                Map<String, HolderGroup<?>> providerMap = plugin.get(SpigotHolderSupplier.class).getGroupMap();
                 List<HolderContext> holderContexts = new ArrayList<>();
                 ImmutableContextSet.Builder potentialContextBuilder = ImmutableContextSet.builder();
-                for (Map.Entry<String, EntryConsumeManager.Provider> entry : providerMap.entrySet()) {
-                    String group = entry.getKey();
-                    EntryConsumeManager.Provider provider = entry.getValue();
-                    for (String holder : provider.getHolders()) {
-                        String contextKey = String.join("_", group, "rank", holder);
-                        holderContexts.add(new HolderContext(provider, holder, contextKey));
+                for (Map.Entry<String, HolderGroup<?>> entry : providerMap.entrySet()) {
+                    String groupName = entry.getKey();
+                    HolderGroup<?> group = entry.getValue();
+                    for (String holder : group.getHolderNames()) {
+                        String contextKey = String.join("_", groupName, "rank", holder);
+                        holderContexts.add(new HolderContext(group, holder, contextKey));
                         for (int i = 1; i <= 10; i++) {
                             potentialContextBuilder.add(contextKey, Integer.toString(i));
                         }
@@ -48,11 +48,9 @@ public class TopContextCalculator implements ContextCalculator<Player> {
     @Override
     public void calculate(@NotNull Player player, @NotNull ContextConsumer contextConsumer) {
         for (HolderContext holderContext : cache.get().holderContexts) {
-            Optional<Integer> snapshotIndex = holderContext.provider.getSnapshotIndex(holderContext.holder, player.getUniqueId()).filter(i -> i >= 0);
-            snapshotIndex.ifPresent(index -> contextConsumer.accept(
-                    holderContext.contextKey,
-                    Integer.toString(index + 1)
-            ));
+            int snapshotIndex = holderContext.group.get(holderContext.holder, SpigotHolderSupplier.NUMBER_FETCHER).getSnapshotIndex(player.getUniqueId());
+            if (snapshotIndex < 0) continue;
+            contextConsumer.accept(holderContext.contextKey, Integer.toString(snapshotIndex + 1));
         }
     }
 
@@ -62,12 +60,12 @@ public class TopContextCalculator implements ContextCalculator<Player> {
     }
 
     private static class HolderContext {
-        final EntryConsumeManager.Provider provider;
+        final HolderGroup<?> group;
         final String holder;
         final String contextKey;
 
-        HolderContext(EntryConsumeManager.Provider provider, String holder, String contextKey) {
-            this.provider = provider;
+        HolderContext(HolderGroup<?> group, String holder, String contextKey) {
+            this.group = group;
             this.holder = holder;
             this.contextKey = contextKey;
         }
