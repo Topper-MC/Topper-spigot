@@ -50,10 +50,10 @@ public class TopperPlugin extends BasePlugin {
                         return new JavaSqlClient(setting);
                     }
                 },
-                new SpigotTopTemplate(this),
                 new SpigotNameProvider(),
                 new SpigotQueryForwardManager(this),
                 new SpigotHolderSupplier(this),
+                new SpigotTopTemplate(this),
 
                 new Permissions(this),
                 new ReloadCommand(this),
