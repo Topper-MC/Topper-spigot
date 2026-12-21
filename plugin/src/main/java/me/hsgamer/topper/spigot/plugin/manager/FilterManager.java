@@ -93,11 +93,17 @@ public class FilterManager implements Loadable {
             return State.UNKNOWN;
         }
 
-        State result = State.UNKNOWN;
+        boolean hasFalse = false;
         for (BiFunction<UUID, String, State> check : typeFilters) {
-            result = result.merge(check.apply(uuid, filter.value));
+            State state = check.apply(uuid, filter.value);
+            if (state == State.TRUE) {
+                return State.TRUE;
+            }
+            if (state == State.FALSE) {
+                hasFalse = true;
+            }
         }
-        return result;
+        return hasFalse ? State.FALSE : State.UNKNOWN;
     }
 
     public static final class Filter {
@@ -113,16 +119,6 @@ public class FilterManager implements Loadable {
     public enum State {
         TRUE,
         FALSE,
-        UNKNOWN;
-
-        public State merge(State other) {
-            if (this == TRUE || other == TRUE) {
-                return TRUE;
-            }
-            if (this == UNKNOWN) {
-                return other;
-            }
-            return this;
-        }
+        UNKNOWN
     }
 }
