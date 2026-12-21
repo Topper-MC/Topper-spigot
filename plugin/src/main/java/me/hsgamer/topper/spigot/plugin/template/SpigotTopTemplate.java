@@ -1,5 +1,6 @@
 package me.hsgamer.topper.spigot.plugin.template;
 
+import io.github.projectunified.craftconfig.bukkit.BukkitConfig;
 import io.github.projectunified.minelib.scheduler.Scheduler;
 import io.github.projectunified.minelib.scheduler.Task;
 import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
@@ -14,8 +15,10 @@ import me.hsgamer.topper.spigot.plugin.manager.ValueProviderManager;
 import me.hsgamer.topper.storage.core.DataStorage;
 import me.hsgamer.topper.storage.flat.converter.NumberFlatValueConverter;
 import me.hsgamer.topper.storage.flat.converter.UUIDFlatValueConverter;
+import me.hsgamer.topper.storage.sql.config.SqlDatabaseConfig;
 import me.hsgamer.topper.storage.sql.converter.NumberSqlValueConverter;
 import me.hsgamer.topper.storage.sql.converter.UUIDSqlValueConverter;
+import me.hsgamer.topper.storage.sql.core.SqlDatabaseSetting;
 import me.hsgamer.topper.template.storagesupplier.StorageSupplierTemplate;
 import me.hsgamer.topper.template.topplayernumber.TopPlayerNumberTemplate;
 import me.hsgamer.topper.template.topplayernumber.holder.NumberTopHolder;
@@ -27,6 +30,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.jetbrains.annotations.Nullable;
 
+import java.io.File;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -35,7 +39,6 @@ import java.util.logging.Level;
 
 public class SpigotTopTemplate extends TopPlayerNumberTemplate implements Loadable, Listener {
     private final TopperPlugin plugin;
-    private final SpigotDataStorageSupplierSettings dataStorageSupplierSettings;
     private final Notifier<SpigotHolderSupplier.NumberEntryEvent> numberEntryNotifier;
 
     public SpigotTopTemplate(TopperPlugin plugin) {
@@ -61,18 +64,34 @@ public class SpigotTopTemplate extends TopPlayerNumberTemplate implements Loadab
             }
         });
         this.plugin = plugin;
-        this.dataStorageSupplierSettings = new SpigotDataStorageSupplierSettings(plugin);
         this.numberEntryNotifier = new Notifier<>();
     }
 
     @Override
     public Function<String, DataStorage<UUID, Double>> getStorageSupplier() {
-        return plugin.get(StorageSupplierTemplate.class).getDataStorageSupplier(dataStorageSupplierSettings).getStorageSupplier(
-                new UUIDFlatValueConverter(),
-                new NumberFlatValueConverter<>(Number::doubleValue),
-                new UUIDSqlValueConverter("uuid"),
-                new NumberSqlValueConverter<>("value", true, Number::doubleValue)
-        );
+        return plugin.get(StorageSupplierTemplate.class)
+                .getDataStorageSupplier(new StorageSupplierTemplate.Settings() {
+                    @Override
+                    public String storageType() {
+                        return plugin.get(MainConfig.class).getStorageType();
+                    }
+
+                    @Override
+                    public SqlDatabaseSetting databaseSetting() {
+                        return new SqlDatabaseConfig("topper", new BukkitConfig(plugin, "database.yml"));
+                    }
+
+                    @Override
+                    public File baseFolder() {
+                        return new File(plugin.getDataFolder(), "top");
+                    }
+                })
+                .getStorageSupplier(
+                        new UUIDFlatValueConverter(),
+                        new NumberFlatValueConverter<>(Number::doubleValue),
+                        new UUIDSqlValueConverter("uuid"),
+                        new NumberSqlValueConverter<>("value", true, Number::doubleValue)
+                );
     }
 
     @Override
