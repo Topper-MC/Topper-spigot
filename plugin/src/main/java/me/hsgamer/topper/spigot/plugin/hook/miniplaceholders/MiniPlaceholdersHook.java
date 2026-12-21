@@ -1,7 +1,6 @@
 package me.hsgamer.topper.spigot.plugin.hook.miniplaceholders;
 
 import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
-import me.hsgamer.topper.query.core.QueryResult;
 import me.hsgamer.topper.query.forward.QueryForwardContext;
 import me.hsgamer.topper.spigot.plugin.TopperPlugin;
 import me.hsgamer.topper.spigot.plugin.manager.ValueProviderManager;
@@ -11,12 +10,9 @@ import me.hsgamer.topper.spigot.query.forward.miniplaceholders.MiniPlaceholdersQ
 import me.hsgamer.topper.spigot.value.miniplaceholders.MiniPlaceholderValueProvider;
 import me.hsgamer.topper.value.string.StringDeformatters;
 import org.bukkit.Bukkit;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 import java.util.UUID;
-import java.util.function.BiFunction;
 
 public class MiniPlaceholdersHook implements Loadable {
     private final TopperPlugin plugin;
@@ -35,17 +31,7 @@ public class MiniPlaceholdersHook implements Loadable {
                     .thenApply(ParseUtil::parsePlaceholderNumber)
                     .beforeApply(Bukkit::getPlayer);
         }, "miniplaceholders", "miniplaceholder", "mini-placeholders", "mini-placeholder");
-        plugin.get(SpigotQueryForwardManager.class).addForwarder(context -> queryForwarder.accept(new QueryForwardContext<UUID>() {
-            @Override
-            public String getName() {
-                return context.getName();
-            }
-
-            @Override
-            public BiFunction<@Nullable UUID, @NotNull String, @NotNull QueryResult> getQuery() {
-                return context.getQuery();
-            }
-        }));
+        plugin.get(SpigotQueryForwardManager.class).addForwarder(queryForwarder);
     }
 
     @Override
