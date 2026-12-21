@@ -3,7 +3,7 @@ package me.hsgamer.topper.spigot.plugin.hook.luckperms;
 import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
 import me.hsgamer.topper.spigot.plugin.TopperPlugin;
 import me.hsgamer.topper.spigot.plugin.hook.HookReloadable;
-import me.hsgamer.topper.spigot.plugin.manager.PermissionCheckManager;
+import me.hsgamer.topper.spigot.plugin.manager.FilterManager;
 import net.luckperms.api.LuckPerms;
 import net.luckperms.api.LuckPermsProvider;
 import net.luckperms.api.cacheddata.CachedPermissionData;
@@ -23,17 +23,17 @@ public class LuckPermsHook implements Loadable, HookReloadable {
         LuckPerms api = LuckPermsProvider.get();
         TopContextCalculator contextCalculator = new TopContextCalculator(instance);
         api.getContextManager().registerCalculator(contextCalculator);
-        Runnable removePermissionCheck = instance.get(PermissionCheckManager.class).addCheck((uuid, permission) -> {
+        Runnable removeFilter = instance.get(FilterManager.class).addFilter((uuid, permission) -> {
             User user = api.getUserManager().getUser(uuid);
             if (user == null) {
-                return PermissionCheckManager.State.UNKNOWN;
+                return FilterManager.State.UNKNOWN;
             }
             CachedPermissionData permissionData = user.getCachedData().getPermissionData();
-            return permissionData.checkPermission(permission).asBoolean() ? PermissionCheckManager.State.TRUE : PermissionCheckManager.State.FALSE;
-        });
+            return permissionData.checkPermission(permission).asBoolean() ? FilterManager.State.TRUE : FilterManager.State.FALSE;
+        }, FilterManager.DEFAULT_TYPE);
         disableRunnable = () -> {
             api.getContextManager().unregisterCalculator(contextCalculator);
-            removePermissionCheck.run();
+            removeFilter.run();
         };
         reloadRunnable = contextCalculator::clearCache;
     }

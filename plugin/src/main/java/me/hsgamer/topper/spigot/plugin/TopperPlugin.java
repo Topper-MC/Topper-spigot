@@ -15,8 +15,8 @@ import me.hsgamer.topper.spigot.plugin.command.ReloadCommand;
 import me.hsgamer.topper.spigot.plugin.config.MainConfig;
 import me.hsgamer.topper.spigot.plugin.config.MessageConfig;
 import me.hsgamer.topper.spigot.plugin.hook.HookSystem;
+import me.hsgamer.topper.spigot.plugin.manager.FilterManager;
 import me.hsgamer.topper.spigot.plugin.manager.MetricsManager;
-import me.hsgamer.topper.spigot.plugin.manager.PermissionCheckManager;
 import me.hsgamer.topper.spigot.plugin.manager.ReloadManager;
 import me.hsgamer.topper.spigot.plugin.manager.ValueProviderManager;
 import me.hsgamer.topper.spigot.plugin.template.SpigotHolderSupplier;
@@ -39,7 +39,7 @@ public class TopperPlugin extends BasePlugin {
                 ConfigGenerator.newInstance(MessageConfig.class, new BukkitConfig(this, "messages.yml")),
 
                 new ValueProviderManager(),
-                new PermissionCheckManager(),
+                new FilterManager(),
 
                 new ReloadManager(),
                 new HookSystem(this),
