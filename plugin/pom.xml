@@ -116,32 +116,30 @@
         <dependency>
             <groupId>me.hsgamer</groupId>
             <artifactId>topper-template-top-player-number</artifactId>
-            <version>${topper.version}</version>
         </dependency>
         <dependency>
             <groupId>me.hsgamer</groupId>
             <artifactId>topper-template-snapshot-display-line</artifactId>
-            <version>${topper.version}</version>
         </dependency>
         <dependency>
             <groupId>me.hsgamer</groupId>
             <artifactId>topper-template-holder-supplier</artifactId>
-            <version>${topper.version}</version>
         </dependency>
         <dependency>
             <groupId>me.hsgamer</groupId>
             <artifactId>topper-template-name-provider</artifactId>
-            <version>${topper.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>me.hsgamer</groupId>
+            <artifactId>topper-template-filter-evaluator</artifactId>
         </dependency>
         <dependency>
             <groupId>me.hsgamer</groupId>
             <artifactId>topper-query-forward</artifactId>
-            <version>${topper.version}</version>
         </dependency>
         <dependency>
             <groupId>me.hsgamer</groupId>
             <artifactId>topper-storage-sql-config</artifactId>
-            <version>${topper.version}</version>
         </dependency>
         <dependency>
             <groupId>me.hsgamer</groupId>

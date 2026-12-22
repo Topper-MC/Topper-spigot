@@ -4,11 +4,11 @@ import me.hsgamer.hscore.common.CollectionUtils;
 import me.hsgamer.topper.agent.update.UpdateAgent;
 import me.hsgamer.topper.spigot.plugin.TopperPlugin;
 import me.hsgamer.topper.spigot.plugin.manager.FilterManager;
+import me.hsgamer.topper.template.filterevaluator.FilterEvaluator;
 import me.hsgamer.topper.template.topplayernumber.holder.NumberTopHolder;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class SpigotTopHolderSettings extends NumberTopHolder.MapSettings {
     private final FilterManager filterManager;
@@ -48,17 +48,17 @@ public class SpigotTopHolderSettings extends NumberTopHolder.MapSettings {
             return UpdateAgent.FilterResult.CONTINUE;
         }
 
-        Set<FilterManager.State> resetStates = resetFilters.stream().map(filter -> filterManager.apply(uuid, filter)).collect(Collectors.toSet());
-        if (resetStates.contains(FilterManager.State.TRUE)) {
+        FilterEvaluator.State resetState = filterManager.applyAll(uuid, resetFilters);
+        if (resetState == FilterEvaluator.State.TRUE) {
             return UpdateAgent.FilterResult.RESET;
         }
 
-        Set<FilterManager.State> ignoreStates = ignoreFilters.stream().map(filter -> filterManager.apply(uuid, filter)).collect(Collectors.toSet());
-        if (ignoreStates.contains(FilterManager.State.TRUE)) {
+        FilterEvaluator.State ignoreState = filterManager.applyAll(uuid, ignoreFilters);
+        if (ignoreState == FilterEvaluator.State.TRUE) {
             return UpdateAgent.FilterResult.SKIP;
         }
 
-        if (resetStates.contains(FilterManager.State.FALSE) || ignoreStates.contains(FilterManager.State.FALSE)) {
+        if (resetState == FilterEvaluator.State.FALSE || ignoreState == FilterEvaluator.State.FALSE) {
             return UpdateAgent.FilterResult.CONTINUE;
         }
 
