@@ -25,6 +25,7 @@ public class PaperHook implements Loadable {
             });
         }
         if (PaperUtil.isProfileBanAvailable()) {
+            plugin.getLogger().info("Using PaperMC's Ban List for Ban Check");
             removeProfileBanFilter = plugin.get(FilterManager.class).addFilter((uuid, ignored) -> {
                 Boolean banned = PaperUtil.isProfileBanned(uuid);
                 if (banned == null) {
