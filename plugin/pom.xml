@@ -135,6 +135,10 @@
         </dependency>
         <dependency>
             <groupId>me.hsgamer</groupId>
+            <artifactId>topper-template-display-number</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>me.hsgamer</groupId>
             <artifactId>topper-query-forward</artifactId>
         </dependency>
         <dependency>
