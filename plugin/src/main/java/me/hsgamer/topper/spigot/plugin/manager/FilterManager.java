@@ -42,7 +42,6 @@ public class FilterManager implements Loadable {
     }
 
     @Override
-    @SuppressWarnings("deprecation")
     public void enable() {
         addFilter((uuid, permission) -> {
             Player player = Bukkit.getPlayer(uuid);
