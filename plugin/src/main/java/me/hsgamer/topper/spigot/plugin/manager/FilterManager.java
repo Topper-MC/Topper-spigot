@@ -1,8 +1,10 @@
 package me.hsgamer.topper.spigot.plugin.manager;
 
 import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
+import me.hsgamer.topper.spigot.plugin.TopperPlugin;
+import me.hsgamer.topper.spigot.plugin.template.SpigotNameProvider;
+import org.bukkit.BanList;
 import org.bukkit.Bukkit;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 import java.util.*;
@@ -11,7 +13,12 @@ import java.util.stream.Collectors;
 
 public class FilterManager implements Loadable {
     public static final String DEFAULT_TYPE = "permission";
+    private final TopperPlugin plugin;
     private final Map<String, Set<BiFunction<UUID, String, State>>> filters = new HashMap<>();
+
+    public FilterManager(TopperPlugin plugin) {
+        this.plugin = plugin;
+    }
 
     public Runnable addFilter(BiFunction<UUID, String, State> filter, String... types) {
         Set<String> normalizedTypes = Arrays.stream(types)
@@ -35,6 +42,7 @@ public class FilterManager implements Loadable {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public void enable() {
         addFilter((uuid, permission) -> {
             Player player = Bukkit.getPlayer(uuid);
@@ -45,8 +53,11 @@ public class FilterManager implements Loadable {
         }, DEFAULT_TYPE, "perm");
 
         addFilter((uuid, ignored) -> {
-            OfflinePlayer player = Bukkit.getOfflinePlayer(uuid);
-            return player.isBanned() ? State.TRUE : State.FALSE;
+            String name = plugin.get(SpigotNameProvider.class).getName(uuid);
+            if (name == null || name.isEmpty()) {
+                return State.UNKNOWN;
+            }
+            return Bukkit.getBanList(BanList.Type.NAME).isBanned(name) ? State.TRUE : State.FALSE;
         }, "banned", "ban");
     }
 

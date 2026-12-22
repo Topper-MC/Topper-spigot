@@ -39,7 +39,7 @@ public class TopperPlugin extends BasePlugin {
                 ConfigGenerator.newInstance(MessageConfig.class, new BukkitConfig(this, "messages.yml")),
 
                 new ValueProviderManager(),
-                new FilterManager(),
+                new FilterManager(this),
 
                 new ReloadManager(),
                 new HookSystem(this),
