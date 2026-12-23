@@ -55,7 +55,7 @@
             <dependency>
                 <groupId>me.hsgamer</groupId>
                 <artifactId>topper-bom</artifactId>
-                <version>4.24.0</version>
+                <version>4.24.1</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
