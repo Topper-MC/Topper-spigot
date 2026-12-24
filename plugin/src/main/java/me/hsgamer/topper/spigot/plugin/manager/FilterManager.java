@@ -6,6 +6,7 @@ import me.hsgamer.topper.spigot.plugin.template.SpigotNameProvider;
 import me.hsgamer.topper.template.filterevaluator.FilterEvaluator;
 import org.bukkit.BanList;
 import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 import java.util.UUID;
@@ -35,6 +36,11 @@ public class FilterManager extends FilterEvaluator<UUID> implements Loadable {
             }
             return Bukkit.getBanList(BanList.Type.NAME).isBanned(name) ? State.TRUE : State.FALSE;
         }, "banned", "ban");
+
+        addFilter((uuid, ignored) -> {
+            OfflinePlayer player = Bukkit.getOfflinePlayer(uuid);
+            return player.isOp() ? State.TRUE : State.FALSE;
+        }, "opped", "op", "operator");
     }
 
     @Override
