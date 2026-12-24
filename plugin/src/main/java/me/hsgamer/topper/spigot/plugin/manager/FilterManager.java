@@ -2,9 +2,7 @@ package me.hsgamer.topper.spigot.plugin.manager;
 
 import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
 import me.hsgamer.topper.spigot.plugin.TopperPlugin;
-import me.hsgamer.topper.spigot.plugin.template.SpigotNameProvider;
 import me.hsgamer.topper.template.filterevaluator.FilterEvaluator;
-import org.bukkit.BanList;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
@@ -30,11 +28,8 @@ public class FilterManager extends FilterEvaluator<UUID> implements Loadable {
         }, DEFAULT_TYPE, "perm");
 
         addFilter((uuid, ignored) -> {
-            String name = plugin.get(SpigotNameProvider.class).getName(uuid);
-            if (name == null || name.isEmpty()) {
-                return State.UNKNOWN;
-            }
-            return Bukkit.getBanList(BanList.Type.NAME).isBanned(name) ? State.TRUE : State.FALSE;
+            OfflinePlayer player = Bukkit.getOfflinePlayer(uuid);
+            return player.isBanned() ? State.TRUE : State.FALSE;
         }, "banned", "ban");
 
         addFilter((uuid, ignored) -> {
