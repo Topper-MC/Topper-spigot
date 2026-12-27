@@ -185,7 +185,7 @@
         <dependency>
             <groupId>io.github.projectunified</groupId>
             <artifactId>faststats-bukkit</artifactId>
-            <version>0.33.1</version>
+            <version>0.33.1.1</version>
         </dependency>
 
         <dependency>
