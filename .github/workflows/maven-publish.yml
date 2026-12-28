@@ -12,11 +12,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Generate changelog
+      - name: Read changelog
         id: changelog
-        uses: metcalfc/changelog-generator@v5.0.1
-        with:
-          myToken: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f CHANGELOG.md ]; then
+            echo "CHANGELOG.md not found" >&2
+            exit 1
+          fi
+          {
+            echo 'changelog<<EOF'
+            cat CHANGELOG.md
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
 
       - name: Check commit message
         id: commit_check
