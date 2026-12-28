@@ -7,7 +7,7 @@
     <groupId>me.hsgamer</groupId>
     <artifactId>topper-spigot</artifactId>
     <packaging>pom</packaging>
-    <version>4.8.0-SNAPSHOT</version>
+    <version>4.8.0</version>
     <modules>
         <module>plugin</module>
         <module>value</module>
