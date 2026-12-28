@@ -21,7 +21,7 @@ import me.hsgamer.topper.spigot.plugin.manager.ReloadManager;
 import me.hsgamer.topper.spigot.plugin.manager.ValueProviderManager;
 import me.hsgamer.topper.spigot.plugin.template.SpigotHolderSupplier;
 import me.hsgamer.topper.spigot.plugin.template.SpigotNameProvider;
-import me.hsgamer.topper.spigot.plugin.template.SpigotQueryForwardManager;
+import me.hsgamer.topper.spigot.plugin.manager.QueryForwardManager;
 import me.hsgamer.topper.spigot.plugin.template.SpigotTopTemplate;
 import me.hsgamer.topper.spigot.template.storagesupplier.SpigotStorageSupplierTemplate;
 import org.bukkit.command.Command;
@@ -40,6 +40,7 @@ public class TopperPlugin extends BasePlugin {
 
                 new ValueProviderManager(),
                 new FilterManager(this),
+                new QueryForwardManager(this),
 
                 new ReloadManager(),
                 new HookSystem(this),
@@ -51,7 +52,6 @@ public class TopperPlugin extends BasePlugin {
                     }
                 },
                 new SpigotNameProvider(),
-                new SpigotQueryForwardManager(this),
                 new SpigotHolderSupplier(this),
                 new SpigotTopTemplate(this),
 

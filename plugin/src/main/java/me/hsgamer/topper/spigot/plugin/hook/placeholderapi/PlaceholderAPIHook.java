@@ -5,7 +5,7 @@ import me.hsgamer.topper.query.forward.QueryForwardContext;
 import me.hsgamer.topper.spigot.plugin.TopperPlugin;
 import me.hsgamer.topper.spigot.plugin.manager.FilterManager;
 import me.hsgamer.topper.spigot.plugin.manager.ValueProviderManager;
-import me.hsgamer.topper.spigot.plugin.template.SpigotQueryForwardManager;
+import me.hsgamer.topper.spigot.plugin.manager.QueryForwardManager;
 import me.hsgamer.topper.spigot.plugin.util.ParseUtil;
 import me.hsgamer.topper.spigot.query.forward.placeholderapi.PlaceholderQueryForwarder;
 import me.hsgamer.topper.spigot.value.placeholderapi.PlaceholderBoolean;
@@ -42,7 +42,7 @@ public class PlaceholderAPIHook implements Loadable {
                     .thenApply(ParseUtil::parsePlaceholderNumber)
                     .beforeApply(Bukkit::getOfflinePlayer);
         }, "placeholderapi", "placeholder", "papi");
-        plugin.get(SpigotQueryForwardManager.class).addForwarder(queryForwarder);
+        plugin.get(QueryForwardManager.class).addForwarder(queryForwarder);
         removeFilter = plugin.get(FilterManager.class).addFilter(this::checkCondition, "placeholderapi", "placeholder", "papi");
     }
 

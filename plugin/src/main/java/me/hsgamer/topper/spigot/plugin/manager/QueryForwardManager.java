@@ -1,10 +1,11 @@
-package me.hsgamer.topper.spigot.plugin.template;
+package me.hsgamer.topper.spigot.plugin.manager;
 
 import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
 import me.hsgamer.topper.query.core.QueryResult;
 import me.hsgamer.topper.query.forward.QueryForward;
 import me.hsgamer.topper.query.forward.QueryForwardContext;
 import me.hsgamer.topper.spigot.plugin.TopperPlugin;
+import me.hsgamer.topper.spigot.plugin.template.SpigotTopTemplate;
 import me.hsgamer.topper.spigot.query.forward.plugin.PluginContext;
 import me.hsgamer.topper.template.topplayernumber.holder.NumberTopHolder;
 import org.bukkit.plugin.Plugin;
@@ -13,10 +14,10 @@ import org.jetbrains.annotations.NotNull;
 import java.util.UUID;
 import java.util.function.BiFunction;
 
-public class SpigotQueryForwardManager extends QueryForward<UUID, QueryForwardContext<UUID>> implements Loadable {
+public class QueryForwardManager extends QueryForward<UUID, QueryForwardContext<UUID>> implements Loadable {
     private final TopperPlugin plugin;
 
-    public SpigotQueryForwardManager(TopperPlugin plugin) {
+    public QueryForwardManager(TopperPlugin plugin) {
         this.plugin = plugin;
     }
 
@@ -46,6 +47,6 @@ public class SpigotQueryForwardManager extends QueryForward<UUID, QueryForwardCo
         clearForwarders();
     }
 
-    private interface PluginTopQueryForwardContext extends QueryForwardContext<UUID>, PluginContext {
+    public interface PluginTopQueryForwardContext extends QueryForwardContext<UUID>, PluginContext {
     }
 }

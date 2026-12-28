@@ -4,7 +4,7 @@ import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
 import me.hsgamer.topper.query.forward.QueryForwardContext;
 import me.hsgamer.topper.spigot.plugin.TopperPlugin;
 import me.hsgamer.topper.spigot.plugin.manager.ValueProviderManager;
-import me.hsgamer.topper.spigot.plugin.template.SpigotQueryForwardManager;
+import me.hsgamer.topper.spigot.plugin.manager.QueryForwardManager;
 import me.hsgamer.topper.spigot.plugin.util.ParseUtil;
 import me.hsgamer.topper.spigot.query.forward.miniplaceholders.MiniPlaceholdersQueryForwarder;
 import me.hsgamer.topper.spigot.value.miniplaceholders.MiniPlaceholderValueProvider;
@@ -31,7 +31,7 @@ public class MiniPlaceholdersHook implements Loadable {
                     .thenApply(ParseUtil::parsePlaceholderNumber)
                     .beforeApply(Bukkit::getPlayer);
         }, "miniplaceholders", "miniplaceholder", "mini-placeholders", "mini-placeholder");
-        plugin.get(SpigotQueryForwardManager.class).addForwarder(queryForwarder);
+        plugin.get(QueryForwardManager.class).addForwarder(queryForwarder);
     }
 
     @Override
