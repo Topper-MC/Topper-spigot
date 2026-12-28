@@ -57,6 +57,11 @@ public class PlaceholderAPIHook implements Loadable {
 
     private FilterManager.State checkCondition(UUID uuid, String condition) {
         String placeholder = condition.trim();
+        boolean negate = false;
+        if (placeholder.startsWith("~") || placeholder.startsWith("-") || placeholder.startsWith("!")) {
+            negate = true;
+            placeholder = placeholder.substring(1).trim();
+        }
         if (placeholder.isEmpty()) {
             return FilterManager.State.UNKNOWN;
         }
@@ -73,6 +78,6 @@ public class PlaceholderAPIHook implements Loadable {
         if (value == null) {
             return FilterManager.State.UNKNOWN;
         }
-        return value ? FilterManager.State.TRUE : FilterManager.State.FALSE;
+        return value != negate ? FilterManager.State.TRUE : FilterManager.State.FALSE;
     }
 }
