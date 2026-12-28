@@ -13,6 +13,7 @@
         <module>value</module>
         <module>query-forward</module>
         <module>template</module>
+        <module>bom</module>
     </modules>
 
     <name>Topper Spigot</name>
