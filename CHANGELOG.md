@@ -5,8 +5,7 @@
   [Wiki](https://topper-mc.github.io/Wiki/topper/extra/ignore_reset_filter/)
 - **Add Name Cache for servers not supporting Player Profile**
 - **Make some optimizations for all tasks**\
-  After a local benchmark, there were places in the Update, Storage and Snapshot tasks that can be improved.\
-  Therefore, I've made some changes accordingly.\
+  After a local benchmark, I noticed some gaps in the Update, Snapshot and Storage tasks, so I've made some changes.\
   Now, the plugin would probably use less CPU and have less moving parts.
 - **Update the core to its latest version**\
   This also introduces a breaking change on the template this plugin uses to manage Top Holders.\
