@@ -8,3 +8,6 @@
   After a local benchmark, there were places in the Update, Storage and Snapshot tasks that can be improved.\
   Therefore, I've made some changes accordingly.\
   Now, the plugin would probably use less CPU and have less moving parts.
+- **Update the core to its latest version**\
+  This also introduces a breaking change on the template this plugin uses to manage Top Holders.\
+  Therefore, any plugin hooking into the plugin may need updating their code to use the updated logic.
