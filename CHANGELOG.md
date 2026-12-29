@@ -11,3 +11,5 @@
 - **Update the core to its latest version**\
   This also introduces a breaking change on the template this plugin uses to manage Top Holders.\
   Therefore, any plugin hooking into the plugin may need updating their code to use the updated logic.
+- **Add a small guidance on how to tune the plugin**\
+  [Wiki](https://topper-mc.github.io/Wiki/topper/config/#performance-guide)
