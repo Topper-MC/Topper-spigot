@@ -68,7 +68,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./target/reports/apidocs
       - name: Release
-        uses: HSGamer/action-mcreleaser@main
+        uses: HSGamer/MCReleaser@master
         with:
           files: |
             **/target/topper-spigot-plugin-*-shaded.jar
@@ -88,5 +88,5 @@ jobs:
             purpur
             folia
 
-          POLYMART_KEY: ${{ secrets.POLYMART_KEY }}
-          POLYMART_RESOURCE: 7111
+          VOXELSHOP_KEY: ${{ secrets.POLYMART_KEY }}
+          VOXELSHOP_RESOURCE: 7111
